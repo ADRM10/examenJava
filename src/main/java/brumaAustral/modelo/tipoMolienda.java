@@ -1,4 +1,4 @@
-package modelo;
+package brumaAustral.modelo;
 
 public enum tipoMolienda {
 
