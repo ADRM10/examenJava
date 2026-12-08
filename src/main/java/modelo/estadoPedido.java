@@ -1,0 +1,37 @@
+package modelo;
+
+public enum estadoPedido {
+
+    RECIBIDO("RECIBIDO"),
+    EN_PREPARACION("En preparación"),
+    LISTO("Listo"),
+    ENTREGADO("Entregado");
+
+    private final String etiqueta;
+
+    estadoPedido(String etiqueta) {
+        this.etiqueta = etiqueta;
+    }
+
+    public String getEtiqueta() {
+        return etiqueta;
+    }
+
+    public estadoPedido siguiente() {
+        return switch (this) {
+            case RECIBIDO -> EN_PREPARACION;
+            case EN_PREPARACION -> LISTO;
+            case LISTO -> ENTREGADO;
+            case ENTREGADO -> null;
+        };
+    }
+
+    public boolean esUltimo() {
+        return this == ENTREGADO;
+    }
+
+    @Override
+    public String toString() {
+        return etiqueta;
+    }
+}

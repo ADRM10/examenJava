@@ -1,6 +1,6 @@
 package modelo;
 
-public abstract class pedidoCafe {
+public abstract class   pedidoCafe {
 
     // region ATRIBUTOS
 
