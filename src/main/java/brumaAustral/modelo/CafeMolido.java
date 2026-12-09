@@ -1,4 +1,4 @@
 package brumaAustral.modelo;
 
-public class capsulas {
+public class CafeMolido {
 }

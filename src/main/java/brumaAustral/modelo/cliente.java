@@ -13,7 +13,7 @@ public class cliente {
     private String nombreCompleto;
     private String telefono;
     private String correo;
-    private final List<pedidoCafe> pedidos;
+    private final List<PedidoCafe> pedidos;
 
     // region CONSTRUCTOR
 
@@ -65,14 +65,14 @@ public class cliente {
 
     // region COLECCIÓN
 
-    public void agregarPedido(pedidoCafe pedido) {
+    public void agregarPedido(PedidoCafe pedido) {
         validador.validarNoNulo(pedido, "pedido");
         if (!this.pedidos.contains(pedido)){
             this.pedidos.add(pedido);
         }
     }
 
-    public void eliminarPedido(pedidoCafe pedido) {
+    public void eliminarPedido(PedidoCafe pedido) {
         if (pedido != null) {
             this.pedidos.remove(pedido);
         }
@@ -82,7 +82,7 @@ public class cliente {
         return this.pedidos.size();
     }
 
-    public List<pedidoCafe> getPedidos() {
+    public List<PedidoCafe> getPedidos() {
         return Collections.unmodifiableList(this.pedidos);
     }
     // endregion

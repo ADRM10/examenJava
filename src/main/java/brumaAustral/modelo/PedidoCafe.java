@@ -2,7 +2,7 @@ package brumaAustral.modelo;
 
 import brumaAustral.util.validador;
 
-public abstract class   pedidoCafe {
+public abstract class PedidoCafe {
 
     // region ATRIBUTOS
 
@@ -17,11 +17,11 @@ public abstract class   pedidoCafe {
 
     // region CONSTRUCTORES
 
-    public pedidoCafe(String codigo, String nombreVariedad, Origen origen, int intensidad, cliente cliente) {
+    public PedidoCafe(String codigo, String nombreVariedad, Origen origen, int intensidad, cliente cliente) {
         this(codigo, nombreVariedad, origen, intensidad, estadoPedido.RECIBIDO, cliente);
     }
 
-    public pedidoCafe(String codigo, String nombreVariedad, Origen origen, int intensidad, estadoPedido estado, cliente cliente) {
+    public PedidoCafe(String codigo, String nombreVariedad, Origen origen, int intensidad, estadoPedido estado, cliente cliente) {
         this.codigo = validador.validarCodigoPedido(codigo);
         setNombreVariedad(nombreVariedad);
         setOrigen(origen);
@@ -62,7 +62,7 @@ public abstract class   pedidoCafe {
     // region SETTERS
 
     public void setNombreVariedad(String nombreVariedad) {
-        this.nombreVariedad = validador.validarTextoObligatorio(nombreVariedad, "Nombre completo", 3, 60);
+        this.nombreVariedad = validador.validarTextoObligatorio (nombreVariedad, "Nombre completo", 3, 60);
     }
 
     public void setOrigen(Origen origen) {
