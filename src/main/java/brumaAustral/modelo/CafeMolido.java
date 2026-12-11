@@ -44,7 +44,14 @@ public class CafeMolido extends PedidoCafe {
     }
     //endregion
 
+    //region METODOS
 
+    @Override
+    public double ValorCalculado() {
+        return getCantidadBolsas() * (8500 + getTipoMolienda().getRecargo());
+    }
+
+    //endregion
 
 
 

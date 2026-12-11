@@ -44,6 +44,15 @@ public class CafeGrano extends PedidoCafe {
     }
     //endregion
 
+    //region METODOS
+
+    @Override
+    public double ValorCalculado() {
+        return  getGramos() * 32 + getNivelTueste().getRecargo();
+    }
+
+    //endregion
+
 }
 
 

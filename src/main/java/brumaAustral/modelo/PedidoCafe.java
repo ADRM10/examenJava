@@ -105,6 +105,9 @@ public abstract class PedidoCafe {
     // endregion
 
     // region METODOS ABSTRACTOS
+
+    public abstract double ValorCalculado();
+
     // endregion
 
     // ola vania

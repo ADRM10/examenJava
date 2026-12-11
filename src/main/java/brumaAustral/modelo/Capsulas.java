@@ -44,4 +44,13 @@ public class Capsulas extends PedidoCafe{
     }
 
     //endregion
+
+    //region METODOS
+
+    @Override
+    public double ValorCalculado() {
+        return getCantidadCajas() * (6200 + getCompatibilidad().getRecargoCapsula());
+    }
+
+    //endregion
 }

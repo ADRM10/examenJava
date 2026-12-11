@@ -4,7 +4,7 @@ public enum CompatibilidadCapsula {
 
     NESPRESSO("Nespresso", 0),
     DOLCE_GUSTO("Dolce Gusto", 900),
-    COMPOSTABLE_PRO("Compostable Pro", 1200);
+    COMPOSTABLE_PRO("Compostable Pro", 1800);
 
     private final String etiqueta;
     private final int recargoCapsula;
