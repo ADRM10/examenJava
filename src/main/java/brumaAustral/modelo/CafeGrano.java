@@ -1,6 +1,6 @@
 package brumaAustral.modelo;
 
-public class CafeGrano extends PedidoCafe {
+public class CafeGrano extends PedidoCafe implements DetalleTecnico{
 
     private double gramos;
     private NivelTueste nivelTueste;
@@ -49,6 +49,23 @@ public class CafeGrano extends PedidoCafe {
     @Override
     public double ValorCalculado() {
         return  getGramos() * 32 + getNivelTueste().getRecargo();
+    }
+
+    @Override
+    public String toString() {
+        return super.toString()
+                + " | Gramos: " + gramos
+                + " | Nivel Tueste: " + nivelTueste.getEtiqueta();
+    }
+
+    @Override
+    public String Etiquetado() {
+        return "***** ETIQUETA *****\n" + toString();
+    }
+
+    @Override
+    public String MinutosPreparacion() {
+        return "";
     }
 
     //endregion

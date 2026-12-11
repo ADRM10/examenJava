@@ -1,6 +1,6 @@
 package brumaAustral.modelo;
 
-public class Capsulas extends PedidoCafe{
+public class Capsulas extends PedidoCafe implements DetalleTecnico{
     private int cantidadCajas;
     private CompatibilidadCapsula compatibilidad;
 
@@ -52,5 +52,21 @@ public class Capsulas extends PedidoCafe{
         return getCantidadCajas() * (6200 + getCompatibilidad().getRecargoCapsula());
     }
 
+    @Override
+    public String toString() {
+        return super.toString()
+                + " | Cajas: " + cantidadCajas
+                + " | Compatibilidad: " + compatibilidad.getEtiqueta();
+    }
+
+    @Override
+    public String Etiquetado() {
+        return "***** ETIQUETA *****\n" + toString();
+    }
+
+    @Override
+    public String MinutosPreparacion() {
+        return "";
+    }
     //endregion
 }

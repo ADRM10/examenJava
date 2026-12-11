@@ -1,6 +1,6 @@
 package brumaAustral.modelo;
 
-public class CafeMolido extends PedidoCafe {
+public class CafeMolido extends PedidoCafe implements DetalleTecnico{
 
     private int cantidadBolsas;
     private TipoMolienda tipoMolienda;
@@ -49,6 +49,23 @@ public class CafeMolido extends PedidoCafe {
     @Override
     public double ValorCalculado() {
         return getCantidadBolsas() * (8500 + getTipoMolienda().getRecargo());
+    }
+
+    @Override
+    public String toString() {
+        return super.toString()
+                + " | Bolsas: " + cantidadBolsas
+                + " | Tipo Molienda: " + tipoMolienda.getEtiqueta();
+    }
+
+    @Override
+    public String Etiquetado() {
+        return "***** ETIQUETA *****\n" + toString();
+    }
+
+    @Override
+    public String MinutosPreparacion() {
+        return "";
     }
 
     //endregion

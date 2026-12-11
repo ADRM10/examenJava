@@ -104,7 +104,17 @@ public abstract class PedidoCafe {
     }
     // endregion
 
-    // region METODOS ABSTRACTOS
+
+    // region METODOS
+
+
+    @Override
+    public String toString() {
+        return "Código de pedido: " + codigo
+                + " | Variedad: " + nombreVariedad
+                + " | Origen: " + origen.getNombre()
+                + " | Intensidad: " + intensidad;
+    }
 
     public abstract double ValorCalculado();
 
