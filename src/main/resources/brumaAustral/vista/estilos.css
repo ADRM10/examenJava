@@ -1,0 +1,160 @@
+/* PALETA DE 3 COLORES: Marfil (#FAF7F2), Terracota (#C87A53), Gris Tierra (#4A423D) */
+
+.root {
+    -fx-background-color: #FAF7F2;
+    -fx-font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    -fx-text-fill: #4A423D;
+}
+
+/* Header */
+.header-bar {
+    -fx-background-color: #F4EFE6;
+    -fx-border-color: transparent transparent #E6DCD0 transparent;
+    -fx-border-width: 1px;
+    -fx-background-radius: 8px;
+}
+.header-title {
+    -fx-text-fill: #4A423D;
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+.header-subtitle {
+    -fx-text-fill: #8A7E74;
+    -fx-font-size: 12px;
+}
+.status-badge {
+    -fx-background-color: #EFE8DC;
+    -fx-text-fill: #6E6155;
+    -fx-padding: 6px 12px;
+    -fx-background-radius: 15px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+/* Paneles y Tarjetas */
+.section-title {
+    -fx-text-fill: #4A423D;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+}
+.panel-subtitle {
+    -fx-text-fill: #C87A53;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+.card-panel {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #EAE2D5;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 14px;
+    -fx-effect: dropshadow(three-pass-box, rgba(74, 66, 61, 0.04), 6, 0, 0, 1);
+}
+
+/* Campos de Texto y Controles */
+.label {
+    -fx-text-fill: #4A423D;
+    -fx-font-size: 11px;
+}
+.text-field, .combo-box, .spinner {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DCD2C4;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: #4A423D;
+    -fx-padding: 6px;
+}
+.text-field:focused, .combo-box:focused, .spinner:focused {
+    -fx-border-color: #C87A53;
+}
+
+/* Radio Buttons y Toggles */
+.radio-button {
+    -fx-text-fill: #4A423D;
+    -fx-font-size: 12px;
+}
+.radio-button .radio {
+    -fx-border-color: #DCD2C4;
+    -fx-background-color: #FFFFFF;
+}
+.radio-button:selected .radio .dot {
+    -fx-background-color: #C87A53;
+}
+
+/* Slider */
+.slider .track {
+    -fx-background-color: #E6DCD0;
+    -fx-pref-height: 5px;
+}
+.slider .thumb {
+    -fx-background-color: #C87A53;
+}
+
+/* Botones */
+.button {
+    -fx-cursor: hand;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 8px 16px;
+    -fx-transition: 0.2s;
+}
+.btn-primary {
+    -fx-background-color: #C87A53;
+    -fx-text-fill: #FFFFFF;
+}
+.btn-primary:hover {
+    -fx-background-color: #B26640;
+}
+.btn-secondary {
+    -fx-background-color: #EFE8DC;
+    -fx-text-fill: #4A423D;
+    -fx-border-color: #DCD2C4;
+}
+.btn-secondary:hover {
+    -fx-background-color: #E6DC CD;
+}
+.btn-danger {
+    -fx-background-color: #E6B5A0;
+    -fx-text-fill: #6B3118;
+}
+.btn-danger:hover {
+    -fx-background-color: #DB9D84;
+}
+
+/* TableView */
+.table-view .column-header-background,
+.table-view .column-header-background .filler {
+    -fx-background-color: #7A6E65;
+}
+.table-view .column-header {
+    -fx-background-color: #7A6E65;
+    -fx-border-color: transparent #8C8076 transparent transparent;
+    -fx-size: 34px;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+/* Badges de Estados */
+.badge-recibido {
+    -fx-background-color: #D6E4FF;
+    -fx-text-fill: #1D396B;
+    -fx-padding: 3px 8px;
+    -fx-background-radius: 4px;
+}
+.badge-preparacion {
+    -fx-background-color: #FFE6CC;
+    -fx-text-fill: #804000;
+    -fx-padding: 3px 8px;
+    -fx-background-radius: 4px;
+}
+.badge-listo {
+    -fx-background-color: #D1E7DD;
+    -fx-text-fill: #0F5132;
+    -fx-padding: 3px 8px;
+    -fx-background-radius: 4px;
+}

@@ -13,7 +13,7 @@ public class brumaAustralAplicacion extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(brumaAustralAplicacion.class.getResource("/brumaAustral/vista/vista-pedidos.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-        stage.setTitle("Hello!");
+        stage.setTitle("Cafeteria Bruma Austral");
         stage.setScene(scene);
         stage.show();
     }
