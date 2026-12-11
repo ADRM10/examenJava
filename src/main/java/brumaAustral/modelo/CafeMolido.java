@@ -3,7 +3,7 @@ package brumaAustral.modelo;
 public class CafeMolido extends PedidoCafe {
 
     private int cantidadBolsas;
-    private String tipoMolienda;
+    private TipoMolienda tipoMolienda;
 
     //region GETTERS
 
@@ -11,7 +11,7 @@ public class CafeMolido extends PedidoCafe {
         return cantidadBolsas;
     }
 
-    public String getTipoMolienda() {
+    public TipoMolienda getTipoMolienda() {
         return tipoMolienda;
     }
     //endregion
@@ -19,10 +19,16 @@ public class CafeMolido extends PedidoCafe {
     //region SETTERS
 
     public void setCantidadBolsas(int nuevaCantidadBolsas) {
+    if (nuevaCantidadBolsas < 1 || nuevaCantidadBolsas > 20){
+        throw new ValidacionExcepcion("Cantidad inválida. Debe ser un valor entre 1 y 20.");
+    }
         this.cantidadBolsas = nuevaCantidadBolsas;
     }
 
-    public void setTipoMolienda(String nuevoTipoMolienda) {
+    public void setTipoMolienda(TipoMolienda nuevoTipoMolienda) {
+        if (nuevoTipoMolienda == null){
+            throw new ValidacionExcepcion("El tipo de molienda no puede ser nulo.");
+        }
         this.tipoMolienda = nuevoTipoMolienda;
     }
 
@@ -30,7 +36,7 @@ public class CafeMolido extends PedidoCafe {
 
     //region CONSTRUCTOR
 
-    public CafeMolido(String codigo, String nombreVariedad, Origen origen, int intensidad, Cliente cliente, int nuevaCantidadBolsas, String nuevoTipoMolienda) {
+    public CafeMolido(String codigo, String nombreVariedad, Origen origen, int intensidad, Cliente cliente, int nuevaCantidadBolsas, TipoMolienda nuevoTipoMolienda) {
         super(codigo, nombreVariedad, origen, intensidad, cliente);
 
         this.setCantidadBolsas(nuevaCantidadBolsas);

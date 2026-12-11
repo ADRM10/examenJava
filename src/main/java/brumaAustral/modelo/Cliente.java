@@ -1,11 +1,7 @@
 package brumaAustral.modelo;
 
-import brumaAustral.util.validador;
-
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 
 public class Cliente {
 

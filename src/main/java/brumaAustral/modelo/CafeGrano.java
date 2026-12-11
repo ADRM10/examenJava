@@ -3,7 +3,7 @@ package brumaAustral.modelo;
 public class CafeGrano extends PedidoCafe {
 
     private double gramos;
-    private String nivelTueste;
+    private NivelTueste nivelTueste;
 
 
     // region GETTERS
@@ -11,7 +11,7 @@ public class CafeGrano extends PedidoCafe {
         return gramos;
     }
 
-    public String getNivelTueste() {
+    public NivelTueste getNivelTueste() {
         return nivelTueste;
     }
     //endregion
@@ -19,10 +19,16 @@ public class CafeGrano extends PedidoCafe {
     //region SETTERS
 
     public void setGramos(double nuevoGramos) {
+        if (nuevoGramos < 250 || nuevoGramos > 5000) {
+            throw new ValidacionExcepcion("Cantidad de gramos inválida. Debe ser un valor entre 250 y 5000.");
+        }
         this.gramos = nuevoGramos;
     }
 
-    public void setNivelTueste(String nuevoNivelTueste) {
+    public void setNivelTueste(NivelTueste nuevoNivelTueste) {
+        if(nuevoNivelTueste == null){
+            throw new ValidacionExcepcion("Nivel de Tueste no puede ser nulo.");
+        }
         this.nivelTueste = nuevoNivelTueste;
     }
 
@@ -30,7 +36,7 @@ public class CafeGrano extends PedidoCafe {
 
     //region CONSTRUCTOR
 
-    public CafeGrano(String codigo, String nombreVariedad, Origen origen, int intensidad, Cliente cliente, double nuevoGramos, String nuevoNivelTueste) {
+    public CafeGrano(String codigo, String nombreVariedad, Origen origen, int intensidad, Cliente cliente, double nuevoGramos, NivelTueste nuevoNivelTueste) {
         super(codigo, nombreVariedad, origen, intensidad, cliente);
 
         this.setGramos(nuevoGramos);

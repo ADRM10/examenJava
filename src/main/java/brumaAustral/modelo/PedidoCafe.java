@@ -89,10 +89,11 @@ public abstract class PedidoCafe {
 
     // region CONSTRUCTORES
 
+    // constructor corto
     public PedidoCafe(String codigo, String nombreVariedad, Origen origen, int intensidad, Cliente cliente) {
         this(codigo, nombreVariedad, origen, intensidad, EstadoPedido.RECIBIDO, cliente);
     }
-
+    //constructor completo, pedidos existentes
     public PedidoCafe(String nuevoCodigo, String nuevoNombreVariedad, Origen nuevoOrigen, int nuevaIntensidad, EstadoPedido nuevoEstado, Cliente nuevoCliente) {
         this.setCodigo(nuevoCodigo);
         this.setNombreVariedad(nuevoNombreVariedad);
