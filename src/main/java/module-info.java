@@ -2,7 +2,11 @@ module org.example.brumaaustral {
     requires javafx.controls;
     requires javafx.fxml;
 
+    opens brumaAustral.Aplicacion to javafx.fxml;
+    opens brumaAustral.controlador to javafx.fxml;
+    opens brumaAustral.modelo to javafx.base;
 
-    opens org.example.brumaaustral to javafx.fxml;
-    exports org.example.brumaaustral;
+    exports brumaAustral.Aplicacion;
+    exports brumaAustral.controlador;
+    exports brumaAustral.modelo;
 }
