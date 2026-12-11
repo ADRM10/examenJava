@@ -1,6 +1,6 @@
 package brumaAustral.modelo;
 
-public enum estadoPedido {
+public enum EstadoPedido {
 
     RECIBIDO("RECIBIDO"),
     EN_PREPARACION("En preparación"),
@@ -9,7 +9,7 @@ public enum estadoPedido {
 
     private final String etiqueta;
 
-    estadoPedido(String etiqueta) {
+    EstadoPedido(String etiqueta) {
         this.etiqueta = etiqueta;
     }
 
@@ -17,7 +17,7 @@ public enum estadoPedido {
         return etiqueta;
     }
 
-    public estadoPedido siguiente() {
+    public EstadoPedido siguiente() {
         return switch (this) {
             case RECIBIDO -> EN_PREPARACION;
             case EN_PREPARACION -> LISTO;

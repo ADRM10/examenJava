@@ -1,34 +1,16 @@
 package brumaAustral.modelo;
 
-import brumaAustral.util.validador;
-
 public abstract class PedidoCafe {
 
     // region ATRIBUTOS
 
-    private final String codigo;
+    private String codigo;
     private String nombreVariedad;
     private Origen origen;
     private int intensidad;
-    private estadoPedido estado;
-    private cliente cliente;
+    private EstadoPedido estado;
+    private Cliente cliente;
 
-    // endregion
-
-    // region CONSTRUCTORES
-
-    public PedidoCafe(String codigo, String nombreVariedad, Origen origen, int intensidad, cliente cliente) {
-        this(codigo, nombreVariedad, origen, intensidad, estadoPedido.RECIBIDO, cliente);
-    }
-
-    public PedidoCafe(String codigo, String nombreVariedad, Origen origen, int intensidad, estadoPedido estado, cliente cliente) {
-        this.codigo = validador.validarCodigoPedido(codigo);
-        setNombreVariedad(nombreVariedad);
-        setOrigen(origen);
-        setIntensidad(intensidad);
-        setEstado(estado);
-        setCliente(cliente);
-    }
     // endregion
 
     // region GETTERS
@@ -49,11 +31,11 @@ public abstract class PedidoCafe {
         return intensidad;
     }
 
-    public estadoPedido getEstado() {
+    public EstadoPedido getEstado() {
         return estado;
     }
 
-    public cliente getCliente() {
+    public Cliente getCliente() {
         return cliente;
     }
 
@@ -61,31 +43,70 @@ public abstract class PedidoCafe {
 
     // region SETTERS
 
-    public void setNombreVariedad(String nombreVariedad) {
-        this.nombreVariedad = validador.validarTextoObligatorio (nombreVariedad, "Nombre completo", 3, 60);
+    public void setCodigo(String nuevoCodigo) {
+        if (nuevoCodigo == null || nuevoCodigo.trim().isEmpty()) {
+            throw new ValidacionExcepcion("El código no puede estar vacío.");
+        }
+        this.codigo = nuevoCodigo;
     }
 
-    public void setOrigen(Origen origen) {
-        this.origen = validador.validarNoNulo(origen, "origen");
+    public void setNombreVariedad(String nuevoNombreVariedad) {
+        if(nuevoNombreVariedad == null || nuevoNombreVariedad.trim().isEmpty()) {
+            throw new ValidacionExcepcion("El nombre no puede estar vacío.");
+        }
+        this.nombreVariedad = nuevoNombreVariedad;
     }
 
-    public void setIntensidad(int intensidad) {
-        this.intensidad = validador.validarRangoEntero(intensidad, "intensidad", 1, 10);
+    public void setOrigen(Origen nuevoOrigen) {
+        if(nuevoOrigen == null){
+            throw new ValidacionExcepcion("Debe seleccionar una opción.");
+        }
+        this.origen = nuevoOrigen;
     }
 
-    public void setEstado(estadoPedido estado) {
-        this.estado = validador.validarNoNulo(estado, "Estado del pedido");
+    public void setIntensidad(int nuevaIntensidad) {
+        if (nuevaIntensidad < 1 || nuevaIntensidad > 10){
+            throw new ValidacionExcepcion("La intensidad debe tener un valor de 1 a 10.");
+        }
+        this.intensidad = nuevaIntensidad;
     }
 
-    public void setCliente(cliente cliente) {
-        this.cliente = validador.validarNoNulo(cliente, "Cliente");
+    public void setEstado(EstadoPedido nuevoEstado) {
+        if(nuevoEstado == null){
+            throw new ValidacionExcepcion("Debe seleccionar un estado.");
+        }
+        this.estado = nuevoEstado;
     }
 
+    public void setCliente(Cliente nuevoCliente) {
+        if(nuevoCliente == null){
+            throw new ValidacionExcepcion("Debe seleccionar un cliente.");
+        }
+        this.cliente = nuevoCliente;
+    }
+
+    // endregion
+
+    // region CONSTRUCTORES
+
+    public PedidoCafe(String codigo, String nombreVariedad, Origen origen, int intensidad, Cliente cliente) {
+        this(codigo, nombreVariedad, origen, intensidad, EstadoPedido.RECIBIDO, cliente);
+    }
+
+    public PedidoCafe(String nuevoCodigo, String nuevoNombreVariedad, Origen nuevoOrigen, int nuevaIntensidad, EstadoPedido nuevoEstado, Cliente nuevoCliente) {
+        this.setCodigo(nuevoCodigo);
+        this.setNombreVariedad(nuevoNombreVariedad);
+        this.setOrigen(nuevoOrigen);
+        this.setIntensidad(nuevaIntensidad);
+        this.setEstado(nuevoEstado);
+        this.setCliente(nuevoCliente);
+    }
     // endregion
 
     // region METODOS ABSTRACTOS
     // endregion
 
     // ola vania
+    // ola damian (oﾟvﾟ)ノ
 }
 

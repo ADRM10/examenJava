@@ -1,6 +1,6 @@
 package brumaAustral.modelo;
 
-public enum compatibilidadCapsula {
+public enum CompatibilidadCapsula {
 
     NESPRESSO("Nespresso", 0),
     DOLCE_GUSTO("Dolce Gusto", 900),
@@ -9,7 +9,7 @@ public enum compatibilidadCapsula {
     private final String etiqueta;
     private final int recargoCapsula;
 
-    compatibilidadCapsula(String etiqueta, int recargoCapsula) {
+    CompatibilidadCapsula(String etiqueta, int recargoCapsula) {
         this.etiqueta = etiqueta;
         this.recargoCapsula = recargoCapsula;
     }

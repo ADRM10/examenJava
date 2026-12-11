@@ -30,7 +30,7 @@ public class CafeGrano extends PedidoCafe {
 
     //region CONSTRUCTOR
 
-    public CafeGrano(String codigo, String nombreVariedad, Origen origen, int intensidad, cliente cliente, double nuevoGramos, String nuevoNivelTueste) {
+    public CafeGrano(String codigo, String nombreVariedad, Origen origen, int intensidad, Cliente cliente, double nuevoGramos, String nuevoNivelTueste) {
         super(codigo, nombreVariedad, origen, intensidad, cliente);
 
         this.setGramos(nuevoGramos);

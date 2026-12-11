@@ -1,6 +1,6 @@
 package brumaAustral.modelo;
 
-public enum nivelTueste {
+public enum NivelTueste {
 
     CLARO("Claro", 1000),
     MEDIO("Medio", 0),
@@ -9,7 +9,7 @@ public enum nivelTueste {
     private final String etiqueta;
     private final int recargoTueste;
 
-    nivelTueste(String etiqueta, int recargo) {
+    NivelTueste(String etiqueta, int recargo) {
         this.etiqueta = etiqueta;
         this.recargoTueste = recargo;
     }

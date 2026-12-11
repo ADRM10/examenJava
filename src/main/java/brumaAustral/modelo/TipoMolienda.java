@@ -1,6 +1,6 @@
 package brumaAustral.modelo;
 
-public enum tipoMolienda {
+public enum TipoMolienda {
 
     ESPRESSO("Espresso", 1200),
     FILTRADO("Filtrado", 0),
@@ -10,7 +10,7 @@ public enum tipoMolienda {
     private final String etiqueta;
     private final int recargoMolienda;
 
-    tipoMolienda(String etiqueta, int recargo) {
+    TipoMolienda(String etiqueta, int recargo) {
         this.etiqueta = etiqueta;
         this.recargoMolienda = recargo;
     }
