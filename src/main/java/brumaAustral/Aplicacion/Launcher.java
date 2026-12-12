@@ -7,4 +7,3 @@ public class Launcher {
         Application.launch(brumaAustralAplicacion.class, args);
     }
 }
-

@@ -2,17 +2,19 @@ package brumaAustral.modelo;
 
 public enum TipoMolienda {
 
-    ESPRESSO("Espresso", 1200),
-    FILTRADO("Filtrado", 0),
-    PRENSA("Prensa", 0),
-    MOKA("Moka", 600);
+    ESPRESSO("Espresso", 1200,1),
+    FILTRADO("Filtrado", 0, 3),
+    PRENSA("Prensa", 0,4),
+    MOKA("Moka", 600,1);
 
     private final String etiqueta;
     private final int recargoMolienda;
+    private final int minutosExtra;
 
-    TipoMolienda(String etiqueta, int recargo) {
+    TipoMolienda(String etiqueta, int recargo, int minutos) {
         this.etiqueta = etiqueta;
         this.recargoMolienda = recargo;
+        this.minutosExtra = minutos;
     }
 
     public String getEtiqueta() {
@@ -21,6 +23,10 @@ public enum TipoMolienda {
 
     public int getRecargo() {
         return recargoMolienda;
+    }
+
+    public int getMinutosExtra() {
+        return minutosExtra;
     }
 
     @Override

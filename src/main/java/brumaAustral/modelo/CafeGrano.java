@@ -64,11 +64,9 @@ public class CafeGrano extends PedidoCafe implements DetalleTecnico{
     }
 
     @Override
-    public String MinutosPreparacion() {
-
-        // FALTA ESTE METODO EN LAS 3 CLASES HIJAS NO SÉ QUÉ PONER AYUDA 
-
-        return "";
+    public double MinutosPreparacion() {
+        double minutos = 10 + (gramos/100)*2;
+        return minutos + getNivelTueste().getMinutosExtra();
     }
 
     //endregion

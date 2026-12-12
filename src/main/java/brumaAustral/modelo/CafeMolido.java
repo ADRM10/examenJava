@@ -64,10 +64,9 @@ public class CafeMolido extends PedidoCafe implements DetalleTecnico{
     }
 
     @Override
-    public String MinutosPreparacion() {
-        return "";
+    public double MinutosPreparacion() {
+        return cantidadBolsas * (getTipoMolienda().getMinutosExtra() * 5);
     }
-
     //endregion
 
 

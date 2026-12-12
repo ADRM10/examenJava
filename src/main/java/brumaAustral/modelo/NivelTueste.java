@@ -2,16 +2,18 @@ package brumaAustral.modelo;
 
 public enum NivelTueste {
 
-    CLARO("Claro", 1000),
-    MEDIO("Medio", 0),
-    OSCURO("Oscuro", 1500);
+    CLARO("Claro", 1000, 0),
+    MEDIO("Medio", 0, 3),
+    OSCURO("Oscuro", 1500, 5);
 
     private final String etiqueta;
     private final int recargoTueste;
+    private final int minutosExtra;
 
-    NivelTueste(String etiqueta, int recargo) {
+    NivelTueste(String etiqueta, int recargo, int minutos) {
         this.etiqueta = etiqueta;
         this.recargoTueste = recargo;
+        this.minutosExtra = minutos;
     }
 
     public String getEtiqueta(){
@@ -20,6 +22,10 @@ public enum NivelTueste {
 
     public int getRecargo(){
         return recargoTueste;
+    }
+
+    public int getMinutosExtra() {
+        return minutosExtra;
     }
 
     @Override
