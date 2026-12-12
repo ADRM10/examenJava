@@ -17,13 +17,17 @@ public enum EstadoPedido {
         return etiqueta;
     }
 
-    public EstadoPedido siguiente() {
-        return switch (this) {
-            case RECIBIDO -> EN_PREPARACION;
-            case EN_PREPARACION -> LISTO;
-            case LISTO -> ENTREGADO;
-            case ENTREGADO -> null;
-        };
+    public EstadoPedido cambioEstado() {
+        if (this == RECIBIDO) {
+            return EN_PREPARACION;
+        }
+        if (this == EN_PREPARACION) {
+            return LISTO;
+        }
+        if (this == LISTO) {
+            return ENTREGADO;
+        }
+        throw new ValidacionExcepcion("El pedido ya fue entregado.");
     }
 
     public boolean esUltimo() {
