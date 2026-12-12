@@ -43,9 +43,13 @@ public abstract class PedidoCafe {
 
     // region SETTERS
 
-    public void setCodigo(String nuevoCodigo) {
-        if (nuevoCodigo == null || nuevoCodigo.trim().isEmpty()) {
+    public void setCodigo(String codigo) {
+        if (codigo == null || codigo.trim().isEmpty()) {
             throw new ValidacionExcepcion("El código no puede estar vacío.");
+        }
+        String nuevoCodigo = codigo.trim().toUpperCase();
+        if (!nuevoCodigo.matches("CAF-\\d{4}")){
+            throw new ValidacionExcepcion("El código debe tener el formato CAF- seguido de 4 dígitos numéricos (CAF-0000).");
         }
         this.codigo = nuevoCodigo;
     }
