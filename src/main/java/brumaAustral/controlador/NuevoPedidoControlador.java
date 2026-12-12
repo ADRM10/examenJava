@@ -1,9 +1,7 @@
 package brumaAustral.controlador;
 
-import brumaAustral.modelo.CompatibilidadCapsula;
-import brumaAustral.modelo.NivelTueste;
-import brumaAustral.modelo.Origen;
-import brumaAustral.modelo.TipoMolienda;
+import brumaAustral.modelo.*;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -11,6 +9,8 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
 import java.net.URL;
+import java.util.List;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 public class NuevoPedidoControlador implements Initializable {
@@ -35,12 +35,12 @@ public class NuevoPedidoControlador implements Initializable {
         
     }
 
-    public void handleBuscarCliente(ActionEvent actionEvent) {
-    }
-
     public void handleLimpiar(ActionEvent actionEvent) {
     }
 
     public void handleGuardarPedido(ActionEvent actionEvent) {
+    }
+
+    public void recibirDatos(List<PedidoCafe> todosLosPedidos, List<Cliente> todosLosClientes, PedidoControlador pedidoControlador) {
     }
 }

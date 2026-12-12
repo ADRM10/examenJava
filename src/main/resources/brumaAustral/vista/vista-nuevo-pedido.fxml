@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<ScrollPane fitToWidth="true" prefHeight="640.0" prefWidth="540.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="brumaAustral.controlador.NuevoPedidoControlador">
+<ScrollPane fitToWidth="true" prefHeight="640.0" prefWidth="540.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="brumaAustral.controlador.NuevoPedidoControlador">
     <content>
         <VBox spacing="14.0" style="-fx-background-color: #FAF7F2;">
             <padding>
@@ -32,7 +32,6 @@
                         <TextField fx:id="txtCorreo" promptText="correo@dominio.cl" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                     </children>
                 </GridPane>
-                <Button fx:id="btnBuscarCliente" maxWidth="1.7976931348623157E308" onAction="#handleBuscarCliente" styleClass="btn-secondary" text="Buscar / Registrar Cliente" />
             </VBox>
 
             <!-- Bloque 2: Detalles del Café & Pedido -->
@@ -56,6 +55,12 @@
                             <Label fx:id="lblIntensidad" minWidth="20.0" style="-fx-font-weight: bold;" text="5" />
                         </HBox>
                     </children>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
                 </GridPane>
             </VBox>
 
