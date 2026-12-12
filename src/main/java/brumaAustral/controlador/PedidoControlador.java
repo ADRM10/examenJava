@@ -58,12 +58,6 @@ public class PedidoControlador implements Initializable {
 
     }
 
-    public void handleLimpiar(ActionEvent actionEvent) {
-    }
-
-    public void handleGuardarPedido(ActionEvent actionEvent) {
-    }
-
     public void handleVerDetalle(ActionEvent actionEvent) {
     }
 
@@ -71,5 +65,9 @@ public class PedidoControlador implements Initializable {
     }
 
     public void handleEliminar(ActionEvent actionEvent) {
+    }
+
+    public void handleAbrirNuevoPedido(ActionEvent actionEvent) {
+
     }
 }
