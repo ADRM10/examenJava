@@ -34,7 +34,7 @@ public class PedidoControlador implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 
-        cbFiltroEstado.getItems().addAll("Todos", "RECIBIDO", "EN_PREPARACION", "LISTO", "ENTREGADO");
+        cbFiltroEstado.getItems().addAll("Todos", "Recibido", "En preparación", "Listo", "Entregado");
         cbFiltroEstado.setValue("Todos");
 
         cbFiltroTipo.getItems().addAll("Todos", "Grano", "Molido", "Cápsulas");
@@ -44,6 +44,7 @@ public class PedidoControlador implements Initializable {
         colCliente.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getCliente().getNombreCompleto()));
         colRut.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getCliente().getRut()));
         colVariedad.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getNombreVariedad()));
+        colTipo.setCellValueFactory(dato -> new SimpleStringProperty(obtenerTipoTexto(dato.getValue())));
         colOrigen.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getOrigen().name()));
         colIntensidad.setCellValueFactory(dato -> new SimpleStringProperty(String.valueOf(dato.getValue().getIntensidad())));
         colTotal.setCellValueFactory(dato -> new SimpleStringProperty(formatoMoneda.format(dato.getValue().ValorCalculado())));
@@ -58,7 +59,53 @@ public class PedidoControlador implements Initializable {
         actualizarTablaYResumen();
     }
 
+    private String obtenerTipoTexto(PedidoCafe p) {
+        if (p instanceof CafeGrano) {
+            return "Grano";
+        } else if (p instanceof CafeMolido) {
+            return "Molido";
+        } else {
+            return "Cápsulas";
+        }
+    }
+
     public void actualizarTablaYResumen() {
+        pedidosMostrados.clear();
+
+        String texto = "";
+        if (txtBuscar.getText() != null) {
+            texto = txtBuscar.getText().toLowerCase().trim();
+        }
+        String estadoSeleccionado = cbFiltroEstado.getValue();
+        String tipoSeleccionado = cbFiltroTipo.getValue();
+
+        double sumaTotal = 0;
+
+        for (PedidoCafe p : todosLosPedidos) {
+            String tipoPedido = obtenerTipoTexto(p);
+            String estadoPedido = p.getEstado().getEtiqueta();
+
+            boolean coincideTexto = texto.isEmpty()
+                    || p.getCodigo().toLowerCase().contains(texto)
+                    || p.getCliente().getRut().toLowerCase().contains(texto)
+                    || p.getCliente().getNombreCompleto().toLowerCase().contains(texto)
+                    || p.getNombreVariedad().toLowerCase().contains(texto);
+
+            boolean coincideEstado = estadoSeleccionado.equals("Todos")
+                    || estadoPedido.equalsIgnoreCase(estadoSeleccionado);
+
+            boolean coincideTipo = tipoSeleccionado.equals("Todos")
+                    || tipoPedido.equalsIgnoreCase(tipoSeleccionado);
+
+            if (coincideTexto && coincideEstado && coincideTipo) {
+                pedidosMostrados.add(p);
+                sumaTotal = sumaTotal + p.ValorCalculado();
+            }
+        }
+
+        tblPedidos.refresh();
+        lblTotalPedidos.setText("Total Pedidos: " + pedidosMostrados.size());
+        lblMontoTotal.setText("Monto Total: " + formatoMoneda.format(sumaTotal));
 
     }
 
