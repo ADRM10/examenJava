@@ -37,9 +37,13 @@ public class Cliente {
 
     // region SETTERS
 
-    public void setRut(String nuevoRut) {
-        if (nuevoRut == null || nuevoRut.trim().isEmpty()){
+    public void setRut(String rut) {
+        if (rut == null || rut.trim().isEmpty()){
             throw new ValidacionExcepcion("El Rut no puede estar vacío.");
+        }
+        String nuevoRut = rut.trim().toUpperCase();
+        if (!nuevoRut.matches("\\d{7,8}-[\\dK]")) {
+            throw new ValidacionExcepcion("El rut debe tener el formato 12345678-9 sin puntos y con guión.");
         }
         this.rut = nuevoRut;
     }
@@ -65,6 +69,9 @@ public class Cliente {
     public void setCorreo(String nuevoCorreo) {
         if(nuevoCorreo == null || nuevoCorreo.trim().isEmpty()){
             throw new ValidacionExcepcion("El correo no puede estar vacío.");
+        }
+        if (!nuevoCorreo.contains("@") || !nuevoCorreo.contains(".")){
+            throw new ValidacionExcepcion("El correo debe contener @ y . Ej. nombre@correo.cl");
         }
         this.correo = nuevoCorreo;
     }
