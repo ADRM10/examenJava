@@ -1,6 +1,7 @@
 module org.example.brumaaustral {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.sql;
 
     opens brumaAustral.Aplicacion to javafx.fxml;
     opens brumaAustral.controlador to javafx.fxml;
