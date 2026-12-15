@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface ClienteDao {
 
-    public void guardarCliente(List<Cliente> listaClientes) throws Exception;
+    public void guardarClientes(List<Cliente> listaClientes) throws Exception;
 
     public List<Cliente> cargarClientes() throws Exception;
 

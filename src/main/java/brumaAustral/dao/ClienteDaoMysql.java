@@ -15,7 +15,7 @@ public class ClienteDaoMysql implements ClienteDao{
 
 
     @Override
-    public void guardarCliente(List<Cliente> listaClientes) throws Exception {
+    public void guardarClientes(List<Cliente> listaClientes) throws Exception {
         try (Connection c = Conexion.conectar()){
             String sql = "INSERT INTO cliente"
                     + "(rut, nombre_completo, telefono, correo)"

@@ -38,10 +38,16 @@ public class CafeGrano extends PedidoCafe implements DetalleTecnico{
 
     public CafeGrano(String codigo, String nombreVariedad, Origen origen, int intensidad, Cliente cliente, double nuevoGramos, NivelTueste nuevoNivelTueste) {
         super(codigo, nombreVariedad, origen, intensidad, cliente);
-
         this.setGramos(nuevoGramos);
         this.setNivelTueste(nuevoNivelTueste);
     }
+
+    public CafeGrano(String nuevoCodigo, String nuevoNombreVariedad, Origen nuevoOrigen, int nuevaIntensidad, EstadoPedido nuevoEstado, Cliente nuevoCliente, double nuevoGramos, NivelTueste nuevoNivelTueste) {
+        super(nuevoCodigo, nuevoNombreVariedad, nuevoOrigen, nuevaIntensidad, nuevoEstado, nuevoCliente);
+        this.setGramos(nuevoGramos);
+        this.setNivelTueste(nuevoNivelTueste);
+        }
+
     //endregion
 
     //region METODOS

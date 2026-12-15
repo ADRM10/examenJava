@@ -38,10 +38,16 @@ public class CafeMolido extends PedidoCafe implements DetalleTecnico{
 
     public CafeMolido(String codigo, String nombreVariedad, Origen origen, int intensidad, Cliente cliente, int nuevaCantidadBolsas, TipoMolienda nuevoTipoMolienda) {
         super(codigo, nombreVariedad, origen, intensidad, cliente);
-
         this.setCantidadBolsas(nuevaCantidadBolsas);
         this.setTipoMolienda(nuevoTipoMolienda);
     }
+
+    public CafeMolido(String nuevoCodigo, String nuevoNombreVariedad, Origen nuevoOrigen, int nuevaIntensidad, EstadoPedido nuevoEstado, Cliente nuevoCliente, int nuevaCantidadBolsas, TipoMolienda nuevoTipoMolienda) {
+        super(nuevoCodigo, nuevoNombreVariedad, nuevoOrigen, nuevaIntensidad, nuevoEstado, nuevoCliente);
+        this.setCantidadBolsas(nuevaCantidadBolsas);
+        this.setTipoMolienda(nuevoTipoMolienda);
+    }
+
     //endregion
 
     //region METODOS
