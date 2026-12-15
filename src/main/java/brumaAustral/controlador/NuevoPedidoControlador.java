@@ -38,6 +38,7 @@ public class NuevoPedidoControlador implements Initializable {
     private PedidoControlador controladorPrincipal;
     private ClienteDao clienteDao;
     private PedidoDao pedidoDao;
+    private PedidoCafe pedidoEnEdicion = null;
 
     @FXML
     public void initialize(URL location, ResourceBundle resources) {
@@ -111,10 +112,13 @@ public class NuevoPedidoControlador implements Initializable {
 
         try {
             String codigoIngresado = txtCodigo.getText() == null ? "" : txtCodigo.getText().trim().toUpperCase();
-            for (PedidoCafe p : todosLosPedidos) {
-                if (p.getCodigo().equalsIgnoreCase(codigoIngresado)) {
-                    mostrarAlerta(Alert.AlertType.ERROR, "Código Repetido", "Ya existe un pedido con el código " + codigoIngresado);
-                    return;
+
+            if (pedidoEnEdicion == null) {
+                for (PedidoCafe p : todosLosPedidos) {
+                    if (p.getCodigo().equalsIgnoreCase(codigoIngresado)) {
+                        mostrarAlerta(Alert.AlertType.ERROR, "Código Repetido", "Ya existe un pedido con el código " + codigoIngresado);
+                        return;
+                    }
                 }
             }
 
@@ -138,29 +142,41 @@ public class NuevoPedidoControlador implements Initializable {
             String variedad = txtVariedad.getText();
             Origen origen = cbOrigen.getValue();
             int intensidad = (int) sliderIntensidad.getValue();
-            PedidoCafe nuevoPedido;
+            PedidoCafe pedidoProcesado;
 
             if (rbGrano.isSelected()) {
                 double gramos = spinPeso.getValue().doubleValue();
-                nuevoPedido = new CafeGrano(codigoIngresado, variedad, origen, intensidad, cliente, gramos, cbTueste.getValue());
+                pedidoProcesado = new CafeGrano(codigoIngresado, variedad, origen, intensidad, cliente, gramos, cbTueste.getValue());
             } else if (rbMolido.isSelected()) {
                 int bolsas = spinBolsas.getValue();
-                nuevoPedido = new CafeMolido(codigoIngresado, variedad, origen, intensidad, cliente, bolsas, cbMolienda.getValue());
+                pedidoProcesado = new CafeMolido(codigoIngresado, variedad, origen, intensidad, cliente, bolsas, cbMolienda.getValue());
             } else {
                 int cajas = spinCajas.getValue();
-                nuevoPedido = new Capsulas(codigoIngresado, variedad, origen, intensidad, cliente, cajas, cbCompatibilidad.getValue());
+                pedidoProcesado = new Capsulas(codigoIngresado, variedad, origen, intensidad, cliente, cajas, cbCompatibilidad.getValue());
             }
 
-            pedidoDao.guardarPedido(nuevoPedido);
+            if (pedidoEnEdicion == null) {
+                pedidoDao.guardarPedido(pedidoProcesado);
+                cliente.agregarPedido(pedidoProcesado);
+                todosLosPedidos.add(pedidoProcesado);
+                mostrarAlerta(Alert.AlertType.INFORMATION, "Pedido Guardado", "El pedido " + pedidoProcesado.getCodigo() + " fue registrado correctamente.");
+            } else {
+                pedidoProcesado.setEstado(pedidoEnEdicion.getEstado());
+                pedidoDao.actualizarPedido(pedidoProcesado);
 
-            cliente.agregarPedido((nuevoPedido));
-            todosLosPedidos.add(nuevoPedido);
+                int indice = todosLosPedidos.indexOf(pedidoEnEdicion);
+                if (indice >= 0) {
+                    todosLosPedidos.set(indice, pedidoProcesado);
+                }
+
+                cliente.eliminarPedido(pedidoEnEdicion);
+                cliente.agregarPedido(pedidoProcesado);
+                mostrarAlerta(Alert.AlertType.INFORMATION, "Pedido Actualizado", "El pedido " + pedidoProcesado.getCodigo() + " fue actualizado correctamente.");
+            }
 
             if (controladorPrincipal != null) {
                 controladorPrincipal.actualizarTablaYResumen();
             }
-
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Pedido Guardado", "El pedido " + nuevoPedido.getCodigo() + " fue registrado con éxito.");
 
             Stage ventanaActual = (Stage) txtCodigo.getScene().getWindow();
             ventanaActual.close();
@@ -209,5 +225,38 @@ public class NuevoPedidoControlador implements Initializable {
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
         alerta.showAndWait();
+    }
+
+    public void cargarPedidoParaEditar(PedidoCafe pedido) {
+        this.pedidoEnEdicion = pedido;
+
+        txtCodigo.setText(pedido.getCodigo());
+        txtRut.setText(pedido.getCliente().getRut());
+        txtRut.setEditable(false);
+        txtNombreCliente.setText(pedido.getCliente().getNombreCompleto());
+        txtTelefono.setText(pedido.getCliente().getTelefono());
+        txtCorreo.setText(pedido.getCliente().getCorreo());
+
+        txtVariedad.setText(pedido.getVariedad());
+        cbOrigen.setValue(pedido.getOrigen());
+        sliderIntensidad.setValue(pedido.getIntensidad());
+
+        if (pedido instanceof CafeGrano) {
+            CafeGrano grano = (CafeGrano) pedido;
+            rbGrano.setSelected(true);
+            spinPeso.getValueFactory().setValue((int) grano.getGramos());
+            cbTueste.setValue(grano.getNivelTueste());
+
+        } else if (pedido instanceof CafeMolido) {
+            CafeMolido molido = (CafeMolido) pedido;
+            rbMolido.setSelected(true);
+            spinBolsas.getValueFactory().setValue(molido.getCantidadBolsas());
+            cbMolienda.setValue(molido.getTipoMolienda());
+        } else if (pedido instanceof Capsulas) {
+            Capsulas capsulas = (Capsulas) pedido;
+            rbCapsulas.setSelected(true);
+            spinCajas.getValueFactory().setValue(capsulas.getCantidadCajas());
+            cbCompatibilidad.setValue(capsulas.getCompatibilidad());
+        }
     }
 }

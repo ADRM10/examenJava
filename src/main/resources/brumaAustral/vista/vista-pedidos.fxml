@@ -64,7 +64,7 @@
             </TableView>
 
             <HBox alignment="CENTER_LEFT" spacing="10.0">
-                <Button fx:id="btnVerDetalle" onAction="#VerDetalle" styleClass="btn-secondary" text="Ver Detalles" />
+                <Button fx:id="btnEditarPedido" onAction="#EditarPedido" styleClass="btn-secondary" text="Editar Pedido" />
                 <Button fx:id="btnAvanzarEstado" onAction="#AvanzarEstado" styleClass="btn-secondary" text="Avanzar Estado" />
                 <Button fx:id="btnEliminar" onAction="#Eliminar" styleClass="btn-danger" text="Eliminar Pedido" />
                 <Pane HBox.hgrow="ALWAYS" />

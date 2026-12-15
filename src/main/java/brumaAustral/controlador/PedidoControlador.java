@@ -161,7 +161,33 @@ public class PedidoControlador implements Initializable {
 
     }
 
-    public void VerDetalle(ActionEvent actionEvent) {
+    public void EditarPedido(ActionEvent actionEvent) {
+        PedidoCafe seleccionado = tblPedidos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Atención", "Seleccione un pedido de la tabla para editar.");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/brumaAustral/vista/vista-nuevo-pedido.fxml"));
+            Parent root = loader.load();
+
+            NuevoPedidoControlador controladorModal = loader.getController();
+            controladorModal.recibirDatos(todosLosPedidos, todosLosClientes, clienteDao, pedidoDao, this);
+            controladorModal.cargarPedidoParaEditar(seleccionado);
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Bruma Austral - Editar Pedido " + seleccionado.getCodigo());
+            ventana.setScene(new Scene(root));
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.initOwner(tblPedidos.getScene().getWindow());
+            ventana.setResizable(false);
+            ventana.showAndWait();
+
+            actualizarTablaYResumen();
+        } catch (Exception e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo abrir la ventana de edición: " + e.getMessage());
+        }
 
     }
 
