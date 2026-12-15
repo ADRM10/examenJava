@@ -7,7 +7,7 @@ USE bruma_austral_db;
 CREATE TABLE IF NOT EXISTS cliente (
         rut                 VARCHAR(10) PRIMARY KEY,
         nombre_completo     VARCHAR(100) NOT NULL,
-        telefono            NUMERIC(9) NOT NULL,
+        telefono            CHAR(9) NOT NULL,
         correo              VARCHAR(100) NOT NULL
     );
 
