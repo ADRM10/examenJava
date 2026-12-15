@@ -91,11 +91,13 @@ public class NuevoPedidoControlador implements Initializable {
     }
 
     public void limpiarFormulario(ActionEvent actionEvent) {
-        txtRut.clear();
+        if (pedidoEnEdicion == null) {
+            txtRut.clear();
+            txtCodigo.setText(generarSiguienteCodigo());
+        }
         txtNombreCliente.clear();
         txtTelefono.clear();
         txtCorreo.clear();
-        txtCodigo.setText(generarSiguienteCodigo());
         txtVariedad.clear();
         cbOrigen.setValue(null);
         sliderIntensidad.setValue(5);

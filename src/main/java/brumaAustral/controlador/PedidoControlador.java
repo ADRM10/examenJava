@@ -20,7 +20,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.net.URL;
-import java.sql.DriverPropertyInfo;
 import java.text.NumberFormat;
 import java.util.*;
 
@@ -42,7 +41,6 @@ public class PedidoControlador implements Initializable {
     private ObservableList<PedidoCafe> pedidosMostrados = FXCollections.observableArrayList();
     private NumberFormat formatoMoneda = NumberFormat.getCurrencyInstance(new Locale("es", "CL"));
 
-    private Cliente cliente;
     private ClienteDao clienteDao;
     private PedidoDao pedidoDao;
 
@@ -168,6 +166,11 @@ public class PedidoControlador implements Initializable {
             return;
         }
 
+        if (seleccionado.getEstado() != EstadoPedido.RECIBIDO) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Acción no permitida", "Solo se pueden editar pedidos en estado RECIBIDO. ");
+            return;
+        }
+
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/brumaAustral/vista/vista-nuevo-pedido.fxml"));
             Parent root = loader.load();
@@ -221,6 +224,11 @@ public class PedidoControlador implements Initializable {
             return;
         }
 
+        if (seleccionado.getEstado() != EstadoPedido.RECIBIDO) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Acción no permitida", "Solo se pueden eliminar pedidos en estado RECIBIDO. ");
+            return;
+        }
+
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
         confirmacion.setTitle("Confirmar");
         confirmacion.setHeaderText("¿Desea eliminar el pedido: " + seleccionado.getCodigo() + "?");
@@ -268,22 +276,6 @@ public class PedidoControlador implements Initializable {
         } catch (Exception e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo abrir la ventana: " + e.getMessage());
         }
-    }
-
-    private void actualizarCamposPorTipo (String seleccion){
-        boolean esGrano = "Cafe grano".equalsIgnoreCase(seleccion);
-        boolean esMolido = "Cafe molido".equalsIgnoreCase(seleccion);
-        boolean capsula = "Capsula".equalsIgnoreCase(seleccion);
-
-
-    }
-    private void recargarTablaDesdeBD() throws Exception {
-        List<PedidoCafe> pedidosBD = pedidoDao.cargarPedidos();
-
-        for (PedidoCafe pedido : pedidosBD) {
-            cliente.agregarPedido(pedido);
-        }
-        pedidosMostrados.setAll(cliente.getPedidos());
     }
 
     private void mostrarAlerta(Alert.AlertType alertType, String error, String s) {
