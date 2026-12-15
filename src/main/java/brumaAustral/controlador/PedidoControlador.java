@@ -146,7 +146,7 @@ public class PedidoControlador implements Initializable {
             boolean coincideEstado = "Todos".equals(estadoSeleccionado)
                     || estadoPedido.equalsIgnoreCase(estadoSeleccionado);
 
-            boolean coincideTipo = "Todos".equals(estadoSeleccionado)
+            boolean coincideTipo = "Todos".equals(tipoSeleccionado)
                     || tipoPedido.equalsIgnoreCase(tipoSeleccionado);
 
             if (coincideTexto && coincideEstado && coincideTipo) {
@@ -203,12 +203,19 @@ public class PedidoControlador implements Initializable {
         Optional<ButtonType> respuesta = confirmacion.showAndWait();
         if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
             try {
-                if (pedidoDao != null) {
-                    pedidoDao.borrarPedido(seleccionado);
-                }
-                seleccionado.getCliente().eliminarPedido(seleccionado);
+                Cliente dueno = seleccionado.getCliente();
+
+                pedidoDao.borrarPedido(seleccionado);
+                dueno.eliminarPedido(seleccionado);
                 todosLosPedidos.remove(seleccionado);
+
+                if (dueno.getPedidos().isEmpty()) {
+                    clienteDao.borrarCliente(dueno);
+                    todosLosClientes.remove(dueno);
+                }
+
                 actualizarTablaYResumen();
+                mostrarAlerta(Alert.AlertType.INFORMATION, "Eliminado", "El pedido fue eliminado correctamente");
             } catch (Exception e) {
                 mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos", "No se pudo eliminar el pedido: " + e.getMessage());
             }
