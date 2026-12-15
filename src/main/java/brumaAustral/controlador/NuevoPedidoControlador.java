@@ -1,5 +1,7 @@
 package brumaAustral.controlador;
 
+import brumaAustral.dao.ClienteDao;
+import brumaAustral.dao.PedidoDao;
 import brumaAustral.modelo.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -32,9 +34,13 @@ public class NuevoPedidoControlador implements Initializable {
     private List<PedidoCafe> todosLosPedidos;
     private List<Cliente> todosLosClientes;
     private PedidoControlador controladorPrincipal;
+    private ClienteDao clienteDao;
+    private PedidoDao pedidoDao;
 
     @FXML
     public void initialize(URL location, ResourceBundle resources) {
+
+        txtCodigo.setEditable(false);
 
         sliderIntensidad.valueProperty().addListener((obs, viejo, nuevo) -> {
             lblIntensidad.setText(String.valueOf(nuevo.intValue()));
@@ -85,7 +91,7 @@ public class NuevoPedidoControlador implements Initializable {
         txtNombreCliente.clear();
         txtTelefono.clear();
         txtCorreo.clear();
-        txtCodigo.clear();
+        txtCodigo.setText(generarSiguienteCodigo());
         txtVariedad.clear();
         cbOrigen.setValue(null);
         sliderIntensidad.setValue(5);
@@ -157,10 +163,34 @@ public class NuevoPedidoControlador implements Initializable {
 
     }
 
-    public void recibirDatos(List<PedidoCafe> pedidos, List<Cliente> clientes, PedidoControlador principal) {
+    public void recibirDatos(List<PedidoCafe> pedidos, List<Cliente> clientes, ClienteDao clienteDao, PedidoDao pedidoDao, PedidoControlador principal) {
         this.todosLosPedidos = pedidos;
         this.todosLosClientes = clientes;
+        this.clienteDao = clienteDao;
+        this.pedidoDao = pedidoDao;
         this.controladorPrincipal = principal;
+
+        txtCodigo.setText(generarSiguienteCodigo());
+    }
+
+    private String generarSiguienteCodigo() {
+        int mayor = 0;
+
+        if (todosLosPedidos != null) {
+            for (PedidoCafe p : todosLosPedidos) {
+                String codigoActual = p.getCodigo();
+                if (codigoActual != null && codigoActual.startsWith("CAF-") && codigoActual.length() == 8) {
+                    String parteNumerica = codigoActual.substring(4);
+                    int numero = Integer.parseInt(parteNumerica);
+                    if (numero > mayor) {
+                        mayor = numero;
+                    }
+                }
+            }
+        }
+
+        int siguiente = mayor + 1;
+        return String.format("CAF-%04d", siguiente);
     }
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {

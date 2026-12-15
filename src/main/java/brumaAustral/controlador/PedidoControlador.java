@@ -170,7 +170,7 @@ public class PedidoControlador implements Initializable {
             Parent root = loader.load();
 
             NuevoPedidoControlador controladorModal = loader.getController();
-            controladorModal.recibirDatos(todosLosPedidos, todosLosClientes, this);
+            controladorModal.recibirDatos(todosLosPedidos, todosLosClientes, clienteDao, pedidoDao, this);
 
             Stage ventana = new Stage();
             ventana.setTitle("Bruma Austral - Registrar Nuevo Pedido");
