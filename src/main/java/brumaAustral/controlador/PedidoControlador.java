@@ -130,12 +130,38 @@ public class PedidoControlador implements Initializable {
     }
 
     public void handleVerDetalle(ActionEvent actionEvent) {
+
     }
 
     public void handleAvanzarEstado(ActionEvent actionEvent) {
+
     }
 
     public void handleEliminar(ActionEvent actionEvent) {
+        PedidoCafe seleccionado = tblPedidos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Atención", "Seleccione un pedido para eliminar.");
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar");
+        confirmacion.setHeaderText("¿Desea eliminar el pedido: " + seleccionado.getCodigo() + "?");
+        confirmacion.setContentText("Cliente: " + seleccionado.getCliente().getNombreCompleto());
+
+        Optional<ButtonType> respuesta = confirmacion.showAndWait();
+        if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
+            try {
+                if (pedidoDao != null) {
+                    pedidoDao.borrarPedido(seleccionado);
+                }
+                seleccionado.getCliente().eliminarPedido(seleccionado);
+                todosLosPedidos.remove(seleccionado);
+                actualizarTablaYResumen();
+            } catch (Exception e) {
+                mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos", "No se pudo eliminar el pedido: " + e.getMessage());
+            }
+        }
     }
 
     public void handleAbrirNuevoPedido(ActionEvent actionEvent) {
@@ -161,6 +187,11 @@ public class PedidoControlador implements Initializable {
     }
 
     private void mostrarAlerta(Alert.AlertType alertType, String error, String s) {
+        Alert alerta = new Alert(alertType);
+        alerta.setTitle(error);
+        alerta.setHeaderText(null);
+        alerta.setContentText(s);
+        alerta.showAndWait();
     }
 }
 

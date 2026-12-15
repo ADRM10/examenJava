@@ -2,7 +2,7 @@ package brumaAustral.modelo;
 
 public enum EstadoPedido {
 
-    RECIBIDO("RECIBIDO"),
+    RECIBIDO("Recibido"),
     EN_PREPARACION("En preparación"),
     LISTO("Listo"),
     ENTREGADO("Entregado");

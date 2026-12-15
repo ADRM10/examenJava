@@ -6,7 +6,6 @@
 
 <BorderPane prefHeight="680.0" prefWidth="1050.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="brumaAustral.controlador.PedidoControlador">
 
-    <!-- Encabezado -->
     <top>
         <HBox alignment="CENTER_LEFT" prefHeight="65.0" spacing="15.0" styleClass="header-bar">
             <padding>
@@ -20,28 +19,24 @@
         </HBox>
     </top>
 
-    <!-- Listado y Tabla Principal -->
     <center>
         <VBox spacing="14.0">
             <padding>
                 <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
             </padding>
 
-            <!-- Barra Superior: Título + Botón Abrir Formulario -->
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                 <Label styleClass="section-title" text="Pedidos Registrados" HBox.hgrow="ALWAYS" />
                 <Pane HBox.hgrow="ALWAYS" />
                 <Button fx:id="btnNuevoPedido" onAction="#handleAbrirNuevoPedido" styleClass="btn-primary" text="+ Nuevo Pedido" />
             </HBox>
 
-            <!-- Buscador y Filtros -->
             <HBox spacing="10.0">
                 <TextField fx:id="txtBuscar" promptText="🔎 Buscar por RUT, código o variedad..." HBox.hgrow="ALWAYS" />
                 <ComboBox fx:id="cbFiltroEstado" prefWidth="155.0" promptText="Estado (Todos)" />
                 <ComboBox fx:id="cbFiltroTipo" prefWidth="140.0" promptText="Tipo (Todos)" />
             </HBox>
 
-            <!-- Tabla ajustada al 100% del ancho -->
             <TableView fx:id="tblPedidos" VBox.vgrow="ALWAYS">
                 <columnResizePolicy>
                     <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -59,7 +54,6 @@
                 </columns>
             </TableView>
 
-            <!-- Acciones y Resumen -->
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                 <Button fx:id="btnVerDetalle" onAction="#handleVerDetalle" styleClass="btn-secondary" text="Ver Detalles" />
                 <Button fx:id="btnAvanzarEstado" onAction="#handleAvanzarEstado" styleClass="btn-secondary" text="Avanzar Estado" />
