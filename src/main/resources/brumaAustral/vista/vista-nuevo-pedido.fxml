@@ -101,8 +101,8 @@
 
             <!-- Botones de Acción -->
             <HBox spacing="12.0">
-                <Button fx:id="btnLimpiar" minWidth="145.0" onAction="#handleLimpiar" styleClass="btn-secondary" text="Limpiar Formulario" />
-                <Button fx:id="btnGuardar" maxWidth="1.7976931348623157E308" onAction="#handleGuardarPedido" styleClass="btn-primary" text="Guardar Pedido" HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnLimpiar" minWidth="145.0" onAction="#limpiarFormulario" styleClass="btn-secondary" text="Limpiar Formulario" />
+                <Button fx:id="btnGuardar" maxWidth="1.7976931348623157E308" onAction="#guardarPedido" styleClass="btn-primary" text="Guardar Pedido" HBox.hgrow="ALWAYS" />
             </HBox>
         </VBox>
     </content>

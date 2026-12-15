@@ -5,7 +5,7 @@ public abstract class PedidoCafe {
     // region ATRIBUTOS
 
     private String codigo;
-    private String nombreVariedad;
+    private String variedad;
     private Origen origen;
     private int intensidad;
     private EstadoPedido estado;
@@ -19,8 +19,8 @@ public abstract class PedidoCafe {
         return codigo;
     }
 
-    public String getNombreVariedad() {
-        return nombreVariedad;
+    public String getVariedad() {
+        return variedad;
     }
 
     public Origen getOrigen() {
@@ -54,11 +54,11 @@ public abstract class PedidoCafe {
         this.codigo = nuevoCodigo;
     }
 
-    public void setNombreVariedad(String nuevoNombreVariedad) {
-        if(nuevoNombreVariedad == null || nuevoNombreVariedad.trim().isEmpty()) {
+    public void setVariedad(String nuevaVariedad) {
+        if(nuevaVariedad == null || nuevaVariedad.trim().isEmpty()) {
             throw new ValidacionExcepcion("El nombre no puede estar vacío.");
         }
-        this.nombreVariedad = nuevoNombreVariedad;
+        this.variedad = nuevaVariedad;
     }
 
     public void setOrigen(Origen nuevoOrigen) {
@@ -94,13 +94,13 @@ public abstract class PedidoCafe {
     // region CONSTRUCTORES
 
     // constructor corto
-    public PedidoCafe(String codigo, String nombreVariedad, Origen origen, int intensidad, Cliente cliente) {
-        this(codigo, nombreVariedad, origen, intensidad, EstadoPedido.RECIBIDO, cliente);
+    public PedidoCafe(String codigo, String variedad, Origen origen, int intensidad, Cliente cliente) {
+        this(codigo, variedad, origen, intensidad, EstadoPedido.RECIBIDO, cliente);
     }
     //constructor completo, pedidos existentes
-    public PedidoCafe(String nuevoCodigo, String nuevoNombreVariedad, Origen nuevoOrigen, int nuevaIntensidad, EstadoPedido nuevoEstado, Cliente nuevoCliente) {
+    public PedidoCafe(String nuevoCodigo, String nuevaVariedad, Origen nuevoOrigen, int nuevaIntensidad, EstadoPedido nuevoEstado, Cliente nuevoCliente) {
         this.setCodigo(nuevoCodigo);
-        this.setNombreVariedad(nuevoNombreVariedad);
+        this.setVariedad(nuevaVariedad);
         this.setOrigen(nuevoOrigen);
         this.setIntensidad(nuevaIntensidad);
         this.setEstado(nuevoEstado);
@@ -115,7 +115,7 @@ public abstract class PedidoCafe {
     @Override
     public String toString() {
         return "Código de pedido: " + codigo
-                + " | Variedad: " + nombreVariedad
+                + " | Variedad: " + variedad
                 + " | Origen: " + origen.getNombre()
                 + " | Intensidad: " + intensidad;
     }

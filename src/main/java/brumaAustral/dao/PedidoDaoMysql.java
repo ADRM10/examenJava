@@ -42,7 +42,7 @@ public class PedidoDaoMysql implements PedidoDao{
 
             for (PedidoCafe pedido : listaPedidos) {
                 stmt.setString(1, pedido.getCodigo());
-                stmt.setString(3, pedido.getNombreVariedad());
+                stmt.setString(3, pedido.getVariedad());
                 stmt.setString(4, pedido.getOrigen().name());
                 stmt.setInt(5, pedido.getIntensidad());
                 stmt.setString(6, pedido.getEstado().name());
@@ -83,6 +83,11 @@ public class PedidoDaoMysql implements PedidoDao{
         }
     }
 
+
+
+
+
+
     @Override
     public List<PedidoCafe> cargarPedidos() throws Exception {
         List<PedidoCafe> lista = new ArrayList<>();
@@ -109,22 +114,24 @@ public class PedidoDaoMysql implements PedidoDao{
 
                 PedidoCafe pedido;
 
-                if ("Cafe_Grano".equalsIgnoreCase(tipo)) {
+                if ("Cafe_Grano".equalsIgnoreCase(tipo) || ("Café Grano".equalsIgnoreCase(tipo))){
                     double gramos = rs.getDouble("gramos");
                     NivelTueste nivel_tueste = NivelTueste.valueOf(rs.getString("nivel_tueste"));
 
                     pedido = new CafeGrano(codigo, variedad, origen, intensidad, estado, cliente, gramos, nivel_tueste);
 
-                } else if ("Cafe_Molido".equalsIgnoreCase(tipo)) {
+                } else if ("Cafe_Molido".equalsIgnoreCase(tipo)|| ("Café Molido".equalsIgnoreCase(tipo)) ) {
                     int cantidad_bolsas = rs.getInt("cantidad_bolsas");
                     TipoMolienda tipo_molienda = TipoMolienda.valueOf(rs.getString("tipo_molienda"));
 
                     pedido = new CafeMolido(codigo, variedad, origen, intensidad, estado, cliente, cantidad_bolsas, tipo_molienda);
-                } else {
+                } else if ("Capsulas".equalsIgnoreCase(tipo) || ("Cápsulas".equalsIgnoreCase(tipo))) {
                     int cantidad_cajas = rs.getInt("cantidad_cajas");
                     CompatibilidadCapsula compatibilidad = CompatibilidadCapsula.valueOf(rs.getString("compatibilidad"));
 
                     pedido = new Capsulas(codigo, variedad, origen, intensidad, estado, cliente, cantidad_cajas, compatibilidad);
+                } else {
+                    throw new ValidacionExcepcion("Tipo de Café desconocido en BD: " + tipo);
                 }
 
                 cliente.agregarPedido(pedido);
@@ -148,7 +155,7 @@ public class PedidoDaoMysql implements PedidoDao{
             PreparedStatement stmt = c.prepareStatement(sql);
 
             stmt.setString(1, pedido.getCodigo());
-            stmt.setString(3, pedido.getNombreVariedad());
+            stmt.setString(3, pedido.getVariedad());
             stmt.setString(4, pedido.getOrigen().name());
             stmt.setInt(5, pedido.getIntensidad());
             stmt.setString(6, pedido.getEstado().name());
@@ -200,7 +207,7 @@ public class PedidoDaoMysql implements PedidoDao{
 
             PreparedStatement stmt = c.prepareStatement(sql);
 
-            stmt.setString(2, pedido.getNombreVariedad());
+            stmt.setString(2, pedido.getVariedad());
             stmt.setString(3, pedido.getOrigen().name());
             stmt.setInt(4, pedido.getIntensidad());
             stmt.setString(5, pedido.getEstado().name());

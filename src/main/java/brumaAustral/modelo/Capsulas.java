@@ -36,14 +36,14 @@ public class Capsulas extends PedidoCafe implements DetalleTecnico{
 
     //region CONSTRUCTOR
 
-    public Capsulas(String codigo, String nombreVariedad, Origen origen, int intensidad, Cliente cliente, int nuevaCantidadCajas, CompatibilidadCapsula nuevaCompatibilidad) {
-        super(codigo, nombreVariedad, origen, intensidad, cliente);
+    public Capsulas(String codigo, String variedad, Origen origen, int intensidad, Cliente cliente, int nuevaCantidadCajas, CompatibilidadCapsula nuevaCompatibilidad) {
+        super(codigo, variedad, origen, intensidad, cliente);
         this.setCantidadCajas(nuevaCantidadCajas);
         this.setCompatibilidad(nuevaCompatibilidad);
     }
 
-    public Capsulas(String nuevoCodigo, String nuevoNombreVariedad, Origen nuevoOrigen, int nuevaIntensidad, EstadoPedido nuevoEstado, Cliente nuevoCliente, int nuevaCantidadCajas, CompatibilidadCapsula nuevaCompatibilidad) {
-        super(nuevoCodigo, nuevoNombreVariedad, nuevoOrigen, nuevaIntensidad, nuevoEstado, nuevoCliente);
+    public Capsulas(String nuevoCodigo, String nuevaVariedad, Origen nuevoOrigen, int nuevaIntensidad, EstadoPedido nuevoEstado, Cliente nuevoCliente, int nuevaCantidadCajas, CompatibilidadCapsula nuevaCompatibilidad) {
+        super(nuevoCodigo, nuevaVariedad, nuevoOrigen, nuevaIntensidad, nuevoEstado, nuevoCliente);
         this.setCantidadCajas(nuevaCantidadCajas);
         this.setCompatibilidad(nuevaCompatibilidad);
     }

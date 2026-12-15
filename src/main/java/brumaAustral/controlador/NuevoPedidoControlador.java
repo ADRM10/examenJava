@@ -1,7 +1,9 @@
 package brumaAustral.controlador;
 
 import brumaAustral.dao.ClienteDao;
+import brumaAustral.dao.ClienteDaoMysql;
 import brumaAustral.dao.PedidoDao;
+import brumaAustral.dao.PedidoDaoMysql;
 import brumaAustral.modelo.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -39,6 +41,7 @@ public class NuevoPedidoControlador implements Initializable {
 
     @FXML
     public void initialize(URL location, ResourceBundle resources) {
+
 
         txtCodigo.setEditable(false);
 
@@ -86,7 +89,7 @@ public class NuevoPedidoControlador implements Initializable {
         return null;
     }
 
-    public void handleLimpiar(ActionEvent actionEvent) {
+    public void limpiarFormulario(ActionEvent actionEvent) {
         txtRut.clear();
         txtNombreCliente.clear();
         txtTelefono.clear();
@@ -104,7 +107,7 @@ public class NuevoPedidoControlador implements Initializable {
         spinCajas.getValueFactory().setValue(1);
     }
 
-    public void handleGuardarPedido(ActionEvent actionEvent) {
+    public void guardarPedido(ActionEvent actionEvent) {
 
         try {
             String codigoIngresado = txtCodigo.getText() == null ? "" : txtCodigo.getText().trim().toUpperCase();
@@ -120,11 +123,16 @@ public class NuevoPedidoControlador implements Initializable {
 
             if (cliente == null) {
                 cliente = new Cliente(rutIngresado, txtNombreCliente.getText(), txtTelefono.getText(), txtCorreo.getText());
+
+                clienteDao.guardarCliente(cliente);
+
                 todosLosClientes.add(cliente);
             } else {
                 cliente.setNombreCompleto(txtNombreCliente.getText());
                 cliente.setTelefono(txtTelefono.getText());
                 cliente.setCorreo(txtCorreo.getText());
+
+                clienteDao.actualizarCliente(cliente);
             }
 
             String variedad = txtVariedad.getText();
@@ -143,7 +151,9 @@ public class NuevoPedidoControlador implements Initializable {
                 nuevoPedido = new Capsulas(codigoIngresado, variedad, origen, intensidad, cliente, cajas, cbCompatibilidad.getValue());
             }
 
-            cliente.agregarPedido(nuevoPedido);
+            pedidoDao.guardarPedido(nuevoPedido);
+
+            cliente.agregarPedido((nuevoPedido));
             todosLosPedidos.add(nuevoPedido);
 
             if (controladorPrincipal != null) {
@@ -158,7 +168,7 @@ public class NuevoPedidoControlador implements Initializable {
         } catch (ValidacionExcepcion e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de Validación", e.getMessage());
         } catch (Exception e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error", "Verifique que los valores numéricos sean válidos.");
+            mostrarAlerta(Alert.AlertType.ERROR, "Error", "Ocurrió un problema al guardar.");
         }
 
     }
