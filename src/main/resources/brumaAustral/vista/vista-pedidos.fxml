@@ -14,7 +14,7 @@
             </padding>
             <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
                 <Label styleClass="header-title" text="Bruma Austral" />
-                <Label styleClass="header-subtitle" text="Sistema de Gestión de Pedidos de Café • Estilo Minimalista" />
+                <Label styleClass="header-subtitle" text="Sistema de Gestión de Pedidos de Café" />
             </VBox>
             <Label styleClass="status-badge" text="Sesión activa: Operador" />
         </HBox>

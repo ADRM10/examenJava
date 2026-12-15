@@ -50,7 +50,7 @@ public class ClienteDaoMysql implements ClienteDao{
 
                 String rut = rs.getString("rut");
                 String nombre_completo = rs.getString("nombre_completo");
-                String telefono = rs.getString("teléfono");
+                String telefono = rs.getString("telefono");
                 String correo = rs.getString("correo");
 
                 Cliente cliente;

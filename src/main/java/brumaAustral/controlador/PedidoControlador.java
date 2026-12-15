@@ -1,5 +1,9 @@
 package brumaAustral.controlador;
 
+import brumaAustral.dao.ClienteDao;
+import brumaAustral.dao.ClienteDaoMysql;
+import brumaAustral.dao.PedidoDao;
+import brumaAustral.dao.PedidoDaoMysql;
 import brumaAustral.modelo.*;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -31,6 +35,9 @@ public class PedidoControlador implements Initializable {
     private ObservableList<PedidoCafe> pedidosMostrados = FXCollections.observableArrayList();
     private NumberFormat formatoMoneda = NumberFormat.getCurrencyInstance(new Locale("es", "CL"));
 
+    private ClienteDao clienteDao;
+    private PedidoDao pedidoDao;
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 
@@ -56,7 +63,20 @@ public class PedidoControlador implements Initializable {
         cbFiltroEstado.setOnAction(e -> actualizarTablaYResumen());
         cbFiltroTipo.setOnAction(e -> actualizarTablaYResumen());
 
+        cargarDatosBd();
         actualizarTablaYResumen();
+    }
+
+    private void cargarDatosBd() {
+        try {
+            clienteDao = new ClienteDaoMysql();
+            todosLosClientes = clienteDao.cargarClientes();
+
+            pedidoDao = new PedidoDaoMysql(todosLosClientes);
+            todosLosPedidos = pedidoDao.cargarPedidos();
+        } catch (Exception e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos", "No se pudieron cargar los datos: " + e.getMessage());
+        }
     }
 
     private String obtenerTipoTexto(PedidoCafe p) {
@@ -133,6 +153,8 @@ public class PedidoControlador implements Initializable {
             ventana.initOwner(tblPedidos.getScene().getWindow());
             ventana.setResizable(false);
             ventana.showAndWait();
+
+            actualizarTablaYResumen();
         } catch (Exception e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo abrir la ventana: " + e.getMessage());
         }
